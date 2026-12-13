@@ -1,0 +1,4 @@
+extends:
+  - packages/lefthook-config/oxlint.yml
+  - packages/lefthook-config/prettier.yml
+  - packages/lefthook-config/gitleaks.yml

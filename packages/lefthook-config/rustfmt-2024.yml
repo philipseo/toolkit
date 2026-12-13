@@ -1,0 +1,7 @@
+pre-commit:
+  jobs:
+    - name: rustfmt
+      glob: '*.rs'
+      # rustfmt는 Cargo.toml의 edition을 읽지 않고, skip_children이 없으면 스테이지하지 않은 하위 모듈까지 고친다
+      run: rustfmt --edition 2024 --config skip_children=true {staged_files}
+      stage_fixed: true

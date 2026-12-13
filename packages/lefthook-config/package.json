@@ -1,0 +1,13 @@
+{
+  "name": "@philipseo/lefthook-config",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Philip Seo <hbnb7894@gmail.com>",
+  "homepage": "https://github.com/philipseo/toolkit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/philipseo/toolkit",
+    "directory": "packages/lefthook-config"
+  }
+}
