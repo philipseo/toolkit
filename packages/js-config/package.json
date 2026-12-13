@@ -1,0 +1,61 @@
+{
+  "name": "@philipseo/js-config",
+  "version": "0.0.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "Philip Seo <hbnb7894@gmail.com>",
+  "homepage": "https://github.com/philipseo/toolkit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/philipseo/toolkit",
+    "directory": "packages/js-config"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "oxlint",
+    "oxlint-config",
+    "prettier",
+    "prettier-config",
+    "tsconfig",
+    "typescript"
+  ],
+  "files": [
+    "oxlint",
+    "prettier.js",
+    "typescript"
+  ],
+  "exports": {
+    "./oxlint/base": "./oxlint/base.js",
+    "./oxlint/react": "./oxlint/react.js",
+    "./prettier": "./prettier.js",
+    "./typescript/base.json": "./typescript/base.json",
+    "./typescript/node.json": "./typescript/node.json",
+    "./typescript/react.json": "./typescript/react.json",
+    "./typescript/nest.json": "./typescript/nest.json"
+  },
+  "dependencies": {
+    "@ianvs/prettier-plugin-sort-imports": "4.7.1"
+  },
+  "peerDependencies": {
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "prettier": "^3.0.0",
+    "typescript": "^6.0.0 || ^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "oxlint": {
+      "optional": true
+    },
+    "oxlint-tsgolint": {
+      "optional": true
+    },
+    "prettier": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
+  }
+}
