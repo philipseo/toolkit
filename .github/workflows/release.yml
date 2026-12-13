@@ -15,8 +15,6 @@ jobs:
   release:
     runs-on: ubuntu-latest
     environment: npm
-    env:
-      HUSKY: 0
     steps:
       - name: Checkout # zizmor: ignore[artipacked]
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

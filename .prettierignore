@@ -7,4 +7,3 @@ coverage/
 dist/
 build/
 *.log
-.husky/
