@@ -1,5 +1,7 @@
 # @philipseo/oxlint-config
 
+[English](README.md) | [한국어](README.ko.md)
+
 Shared [Oxlint](https://oxc.rs/docs/guide/usage/linter) configs with type-aware
 rules turned on.
 

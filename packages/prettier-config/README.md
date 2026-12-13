@@ -1,5 +1,7 @@
 # @philipseo/prettier-config
 
+[English](README.md) | [한국어](README.ko.md)
+
 Shared Prettier config. Imports are sorted by
 [`@ianvs/prettier-plugin-sort-imports`](https://github.com/IanVS/prettier-plugin-sort-imports)
 in this order, with a blank line between groups:

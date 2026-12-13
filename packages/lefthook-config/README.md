@@ -1,5 +1,7 @@
 # @philipseo/lefthook-config
 
+[English](README.md) | [한국어](README.ko.md)
+
 Shared [Lefthook](https://lefthook.dev) configs. Each file adds one `pre-commit`
 job that runs only on staged files:
 
