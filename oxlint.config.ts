@@ -1,4 +1,4 @@
-import base from '@philipseo/oxlint-config/base';
+import base from '@philipseo/js-config/oxlint/base';
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({

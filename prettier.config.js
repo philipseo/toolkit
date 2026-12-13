@@ -1,3 +1,3 @@
-import config from '@philipseo/prettier-config';
+import config from '@philipseo/js-config/prettier';
 
 export default config;

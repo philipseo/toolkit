@@ -24,8 +24,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "3.1.0",
-    "@philipseo/oxlint-config": "workspace:*",
-    "@philipseo/prettier-config": "workspace:*",
+    "@philipseo/js-config": "workspace:*",
     "lefthook": "2.3.1",
     "oxlint": "1.95.0",
     "oxlint-tsgolint": "7.0.2009",
