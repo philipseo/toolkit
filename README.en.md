@@ -4,7 +4,7 @@
 
 Shared configs and packages for personal projects.
 
-| Package                                                    | Description                                    |
-| ---------------------------------------------------------- | ---------------------------------------------- |
-| [`@philipseo/js-config`](./packages/js-config)             | Oxlint, Prettier and TypeScript configs        |
-| [`@philipseo/lefthook-config`](./packages/lefthook-config) | Lefthook pre-commit configs, pinned by git tag |
+| Package                                                                 | Description                                    |
+| ----------------------------------------------------------------------- | ---------------------------------------------- |
+| [`@philipseo/js-config`](./packages/js-config/README.en.md)             | Oxlint, Prettier and TypeScript configs        |
+| [`@philipseo/lefthook-config`](./packages/lefthook-config/README.en.md) | Lefthook pre-commit configs, pinned by git tag |
