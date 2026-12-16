@@ -1,10 +1,10 @@
 # toolkit
 
-[English](README.md) | [한국어](README.ko.md)
+[한국어](README.md) | [English](README.en.md)
 
-Shared configs and packages for personal projects.
+개인 프로젝트에서 같이 쓰는 설정과 패키지 모음입니다.
 
-| Package                                                    | Description                                    |
-| ---------------------------------------------------------- | ---------------------------------------------- |
-| [`@philipseo/js-config`](./packages/js-config)             | Oxlint, Prettier and TypeScript configs        |
-| [`@philipseo/lefthook-config`](./packages/lefthook-config) | Lefthook pre-commit configs, pinned by git tag |
+| 패키지                                                     | 설명                                                     |
+| ---------------------------------------------------------- | -------------------------------------------------------- |
+| [`@philipseo/js-config`](./packages/js-config)             | Oxlint, Prettier, TypeScript 설정                        |
+| [`@philipseo/lefthook-config`](./packages/lefthook-config) | 커밋 직전 훅(Lefthook) 설정. git 태그로 판을 고정해 받음 |
