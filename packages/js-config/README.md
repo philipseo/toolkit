@@ -1,12 +1,11 @@
 # @philipseo/js-config
 
-[English](README.md) | [한국어](README.ko.md)
+[한국어](README.md) | [English](README.en.md)
 
-Shared configs for JavaScript and TypeScript projects: Oxlint, Prettier and
-TypeScript. The tools are optional peer dependencies, so install only the ones
-you use.
+JavaScript·TypeScript 프로젝트가 같이 쓰는 Oxlint, Prettier, TypeScript
+설정입니다. 세 도구는 선택 peer 의존성이라 쓰는 도구만 설치하면 됩니다.
 
-## Install
+## 설치
 
 ```bash
 pnpm add -D @philipseo/js-config oxlint oxlint-tsgolint prettier typescript
@@ -14,13 +13,13 @@ pnpm add -D @philipseo/js-config oxlint oxlint-tsgolint prettier typescript
 
 ## Oxlint
 
-Type-aware rules are on. `oxlint-tsgolint` runs them. It reads the nearest
-`tsconfig.json`, which must not use `baseUrl`.
+타입 정보를 쓰는 규칙이 켜져 있고, 이 규칙은 `oxlint-tsgolint`가 돌립니다. 가장
+가까운 `tsconfig.json`을 읽으며, 그 파일에 `baseUrl`이 있으면 안 됩니다.
 
-- `oxlint/base` — ESLint recommended and typescript-eslint `recommended` +
-  `recommended-type-checked` rules
-- `oxlint/react` — `oxlint/base` plus React hooks, React Compiler and React
-  Refresh (Vite) rules
+- `oxlint/base` — ESLint recommended와 typescript-eslint `recommended` +
+  `recommended-type-checked` 규칙
+- `oxlint/react` — `oxlint/base`에 React hooks, React Compiler, React
+  Refresh(Vite) 규칙을 더함
 
 ```ts
 // oxlint.config.ts
@@ -32,29 +31,30 @@ export default defineConfig({
 });
 ```
 
-Use `@philipseo/js-config/oxlint/react` the same way.
+`@philipseo/js-config/oxlint/react`도 같은 방법으로 씁니다.
 
-Differences from the ESLint presets in `@philipseo/configs`:
+`@philipseo/configs`의 ESLint 프리셋과 다른 점:
 
-- Type-aware rules (for example `no-floating-promises`) are on.
-- `react-hooks/config` and `react-hooks/gating` are not available in Oxlint.
-- `no-undef` is off because Oxlint still marks it experimental.
-- The `nest` preset is gone. It only added Jest and Node globals; use `base`.
+- 타입 정보를 쓰는 규칙(예: `no-floating-promises`)이 켜져 있습니다.
+- `react-hooks/config`와 `react-hooks/gating`은 Oxlint에 없습니다.
+- `no-undef`는 Oxlint에서 아직 실험 단계라 껐습니다.
+- `nest` 프리셋은 없어졌습니다. Jest와 Node 전역 변수만 더하던 것이라 `base`를
+  씁니다.
 
 ## Prettier
 
-Imports are sorted by
-[`@ianvs/prettier-plugin-sort-imports`](https://github.com/IanVS/prettier-plugin-sort-imports)
-in this order, with a blank line between groups:
+import는
+[`@ianvs/prettier-plugin-sort-imports`](https://github.com/IanVS/prettier-plugin-sort-imports)가
+아래 순서로 정렬하고, 묶음 사이에 빈 줄을 둡니다.
 
 1. `@nestjs/*`
 2. `react*`
 3. `next*`
-4. Node.js built-in modules and other packages
-5. Relative imports
+4. Node.js 내장 모듈과 그 밖의 패키지
+5. 상대 경로 import
 
-Side-effect imports such as `import './init'` never move, so module load order
-stays as written. Files with decorators (NestJS) are supported.
+`import './init'`처럼 부수 효과만 있는 import는 움직이지 않아서, 모듈을 불러오는
+순서가 쓴 그대로 유지됩니다. 데코레이터가 있는 파일(NestJS)도 다룹니다.
 
 ```js
 // prettier.config.js
@@ -63,7 +63,7 @@ import config from '@philipseo/js-config/prettier';
 export default config;
 ```
 
-Or in `package.json`:
+`package.json`에 적어도 됩니다.
 
 ```json
 {
@@ -73,21 +73,22 @@ Or in `package.json`:
 
 ## TypeScript
 
-The configs only set `compilerOptions`, so set `include` / `exclude` in the
-consuming project. Works with TypeScript 6 and 7.
+`compilerOptions`만 정하므로 `include`·`exclude`는 쓰는 프로젝트에서 정합니다.
+TypeScript 6과 7에서 동작합니다.
 
-- `typescript/base.json` — no DOM, `moduleResolution: bundler`,
+- `typescript/base.json` — DOM 없음, `moduleResolution: bundler`,
   `verbatimModuleSyntax`
-- `typescript/react.json` — `base` plus DOM libs and `"jsx": "react-jsx"`
-- `typescript/node.json` — `base` with `module` / `moduleResolution: nodenext`
-  and `"types": ["node"]`
-- `typescript/nest.json` — `node` plus the legacy decorator options NestJS needs
-  (`experimentalDecorators`, `emitDecoratorMetadata`) and
-  `"strictPropertyInitialization": false`
+- `typescript/react.json` — `base`에 DOM 라이브러리와 `"jsx": "react-jsx"`를
+  더함
+- `typescript/node.json` — `base`에서 `module`·`moduleResolution`을 `nodenext`로
+  바꾸고 `"types": ["node"]`를 더함
+- `typescript/nest.json` — `node`에 NestJS가 쓰는 옛 데코레이터
+  옵션(`experimentalDecorators`, `emitDecoratorMetadata`)과
+  `"strictPropertyInitialization": false`를 더함
 
-`node` and `nest` expect `@types/node` in the consuming project. They resolve
-modules as Node does, so with `verbatimModuleSyntax` an ESM project needs
-`"type": "module"` in its `package.json`.
+`node`와 `nest`는 쓰는 프로젝트에 `@types/node`가 있어야 합니다. 모듈을 Node와
+같은 방식으로 찾으므로, `verbatimModuleSyntax`와 함께 쓰는 ESM 프로젝트는
+`package.json`에 `"type": "module"`이 있어야 합니다.
 
 ```json
 {
@@ -96,4 +97,4 @@ modules as Node does, so with `verbatimModuleSyntax` an ESM project needs
 }
 ```
 
-Use `react.json`, `node.json` or `nest.json` the same way.
+`react.json`, `node.json`, `nest.json`도 같은 방법으로 씁니다.
